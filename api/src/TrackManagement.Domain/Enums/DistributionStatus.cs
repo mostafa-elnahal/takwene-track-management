@@ -2,7 +2,7 @@ namespace TrackManagement.Domain;
 
 public enum DistributionStatus
 {
-    Pending,
-    Live,
-    Rejected
+    Pending = 0,
+    Live = 1,
+    Rejected = 2
 }
