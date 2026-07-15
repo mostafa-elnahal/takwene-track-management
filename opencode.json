@@ -1,0 +1,44 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "instructions": [
+    "SPEC.md"
+  ],
+  "permission": {
+    "edit": "allow",
+    "webfetch": "ask",
+    "bash": {
+      "*": "ask",
+
+      "git status": "allow",
+      "git diff*": "allow",
+      "git log*": "allow",
+      "git add*": "allow",
+      "git branch": "allow",
+      "git branch *": "ask",
+      "git checkout -b*": "ask",
+      "git switch -c*": "ask",
+      "git commit*": "ask",
+      "git push*": "deny",
+      "git reset --hard*": "deny",
+
+      "dotnet build*": "allow",
+      "dotnet restore*": "allow",
+      "dotnet test*": "allow",
+      "dotnet run*": "allow",
+      "dotnet ef migrations add*": "allow",
+      "dotnet ef database update*": "ask",
+      "dotnet ef database drop*": "deny",
+
+      "npm install*": "allow",
+      "npm run*": "allow",
+      "npm test*": "allow",
+      "ng *": "allow",
+      "npx *": "ask",
+
+      "rm -rf*": "deny",
+      "sudo*": "deny",
+      "curl*": "deny",
+      "wget*": "deny"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+# .NET
+bin/
+obj/
+*.user
+*.suo
+.vs/
+
+# EF Core local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Node / Angular / React
+node_modules/
+dist/
+build/
+.angular/
+.next/
+coverage/
+
+# Secrets — never commit real values
+.env
+.env.local
+.env.*.local
+*.pfx
+*.key
+appsettings.Development.json
+
+# Personal scratch notes (not the graded deliverable)
+decisions-log.md
+
+# OS / editor
+.DS_Store
+.idea/
+*.log
