@@ -2,8 +2,10 @@ using System.Text;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
-using TrackManagement.Application;
-using TrackManagement.Infrastructure;
+using TrackManagement.Application.Interfaces;
+using TrackManagement.Application.Options;
+using TrackManagement.Infrastructure.Data;
+using TrackManagement.Infrastructure.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 

@@ -1,6 +1,6 @@
 using System.Security.Claims;
 
-namespace TrackManagement.Application;
+namespace TrackManagement.Application.Interfaces;
 
 public interface IJwtTokenService
 {

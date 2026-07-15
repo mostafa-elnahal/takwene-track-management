@@ -3,9 +3,10 @@ using System.Security.Claims;
 using System.Text;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
-using TrackManagement.Application;
+using TrackManagement.Application.Interfaces;
+using TrackManagement.Application.Options;
 
-namespace TrackManagement.Infrastructure;
+namespace TrackManagement.Infrastructure.Services;
 
 public class JwtTokenService : IJwtTokenService
 {

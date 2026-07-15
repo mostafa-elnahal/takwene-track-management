@@ -1,8 +1,8 @@
 using Microsoft.EntityFrameworkCore;
-using TrackManagement.Application;
+using TrackManagement.Application.Interfaces;
 using TrackManagement.Domain;
 
-namespace TrackManagement.Infrastructure;
+namespace TrackManagement.Infrastructure.Data;
 
 public class TrackRepository : ITrackRepository
 {

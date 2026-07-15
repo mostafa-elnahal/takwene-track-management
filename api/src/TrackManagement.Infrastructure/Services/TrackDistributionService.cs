@@ -1,8 +1,9 @@
 using Microsoft.EntityFrameworkCore;
-using TrackManagement.Application;
+using TrackManagement.Application.Interfaces;
 using TrackManagement.Domain;
+using TrackManagement.Infrastructure.Data;
 
-namespace TrackManagement.Infrastructure;
+namespace TrackManagement.Infrastructure.Services;
 
 public class TrackDistributionService : ITrackDistributionService
 {

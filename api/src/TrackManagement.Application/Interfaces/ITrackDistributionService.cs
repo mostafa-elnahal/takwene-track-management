@@ -1,6 +1,6 @@
 using TrackManagement.Domain;
 
-namespace TrackManagement.Application;
+namespace TrackManagement.Application.Interfaces;
 
 public interface ITrackDistributionService
 {

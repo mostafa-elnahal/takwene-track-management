@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using TrackManagement.Domain;
 
-namespace TrackManagement.Infrastructure;
+namespace TrackManagement.Infrastructure.Data;
 
 public class AppDbContext : DbContext
 {

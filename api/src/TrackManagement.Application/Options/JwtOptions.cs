@@ -1,4 +1,4 @@
-namespace TrackManagement.Application;
+namespace TrackManagement.Application.Options;
 
 public class JwtOptions
 {
