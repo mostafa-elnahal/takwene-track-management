@@ -1,6 +1,6 @@
 # AGENTS.md — working agreement for this repo
 
-## Stack (fixed)
+## Stack 
 
 - Backend: .NET 10 (LTS) Web API, EF Core, provider: SQLite
 - Frontend: React 19.2, built with Vite
@@ -8,9 +8,9 @@
 
 ## Architecture
 
-- Clean Architecture: Domain (entities, no dependencies) → Application (use
+- Clean Architecture: Domain (entities, no dependencies) → Application (DTOs, use
   cases, interfaces, validation) → Infrastructure (EF Core, repositories) →
-  API (controllers, DTOs, JWT middleware)
+  API (controllers, JWT middleware)
 - Controllers only orchestrate — no business logic or direct EF Core calls in
   controllers
 - DTOs in/out; never expose EF entities directly on the wire

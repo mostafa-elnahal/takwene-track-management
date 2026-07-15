@@ -1,9 +1,11 @@
 using System.Text;
+using FluentValidation;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using TrackManagement.Application.Interfaces;
 using TrackManagement.Application.Options;
+using TrackManagement.Application.Validators;
 using TrackManagement.Infrastructure.Data;
 using TrackManagement.Infrastructure.Services;
 
@@ -23,6 +25,7 @@ if (string.IsNullOrEmpty(jwtOptions.Audience))
 builder.Services.Configure<JwtOptions>(jwtSection);
 
 builder.Services.AddControllers();
+builder.Services.AddValidatorsFromAssemblyContaining<CreateArtistRequestValidator>();
 builder.Services.AddOpenApi();
 
 builder.Services.AddDbContext<AppDbContext>(options =>
