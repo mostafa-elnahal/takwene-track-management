@@ -71,6 +71,7 @@ Opens at `http://localhost:5173`. The Vite dev server proxies `/api` requests to
 ## Seed data
 
 On first run in Development mode, the database is seeded with:
+
 - 4 artists
 - 10 tracks (spanning Pop, Afrobeats, Electronic, Rock, Hip-Hop)
 - 3 DSPs (Spotify, Apple Music, YouTube)
