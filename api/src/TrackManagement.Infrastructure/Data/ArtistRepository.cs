@@ -10,16 +10,16 @@ public class ArtistRepository : IArtistRepository
 
     public ArtistRepository(AppDbContext db) => _db = db;
 
-    public async Task<Artist> CreateAsync(Artist artist)
+    public async Task<Artist> CreateAsync(Artist artist, CancellationToken cancellationToken = default)
     {
         _db.Artists.Add(artist);
-        await _db.SaveChangesAsync();
+        await _db.SaveChangesAsync(cancellationToken);
         return artist;
     }
 
-    public async Task<List<Artist>> GetAllAsync() =>
-        await _db.Artists.OrderBy(a => a.Name).ToListAsync();
+    public async Task<List<Artist>> GetAllAsync(CancellationToken cancellationToken = default) =>
+        await _db.Artists.OrderBy(a => a.Name).ToListAsync(cancellationToken);
 
-    public async Task<Artist?> GetByIdAsync(int id) =>
-        await _db.Artists.FindAsync(id);
+    public async Task<Artist?> GetByIdAsync(int id, CancellationToken cancellationToken = default) =>
+        await _db.Artists.FindAsync([id], cancellationToken);
 }

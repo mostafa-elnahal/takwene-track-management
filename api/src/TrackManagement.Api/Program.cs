@@ -1,13 +1,12 @@
 using System.Text;
-using FluentValidation;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
-using TrackManagement.Application.Interfaces;
+using TrackManagement.Application;
 using TrackManagement.Application.Options;
-using TrackManagement.Application.Validators;
+using TrackManagement.Api.Middleware;
+using TrackManagement.Infrastructure;
 using TrackManagement.Infrastructure.Data;
-using TrackManagement.Infrastructure.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -24,17 +23,11 @@ if (string.IsNullOrEmpty(jwtOptions.Audience))
 
 builder.Services.Configure<JwtOptions>(jwtSection);
 
+builder.Services.AddApplication();
+builder.Services.AddInfrastructure(builder.Configuration);
+
 builder.Services.AddControllers();
-builder.Services.AddValidatorsFromAssemblyContaining<CreateArtistRequestValidator>();
 builder.Services.AddOpenApi();
-
-builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")));
-
-builder.Services.AddScoped<IArtistRepository, ArtistRepository>();
-builder.Services.AddScoped<ITrackRepository, TrackRepository>();
-builder.Services.AddScoped<ITrackDistributionService, TrackDistributionService>();
-builder.Services.AddScoped<IJwtTokenService, JwtTokenService>();
 
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
@@ -63,6 +56,18 @@ builder.Services.AddCors(options =>
 });
 
 var app = builder.Build();
+
+if (app.Environment.IsDevelopment())
+{
+    using (var scope = app.Services.CreateScope())
+    {
+        var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+        await db.Database.MigrateAsync();
+        await DbSeeder.SeedAsync(db);
+    }
+}
+
+app.UseMiddleware<ExceptionHandlingMiddleware>();
 
 if (app.Environment.IsDevelopment())
 {

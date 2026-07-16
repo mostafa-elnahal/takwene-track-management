@@ -10,14 +10,14 @@ public class TrackRepository : ITrackRepository
 
     public TrackRepository(AppDbContext db) => _db = db;
 
-    public async Task<Track> CreateAsync(Track track)
+    public async Task<Track> CreateAsync(Track track, CancellationToken cancellationToken = default)
     {
         _db.Tracks.Add(track);
-        await _db.SaveChangesAsync();
+        await _db.SaveChangesAsync(cancellationToken);
         return track;
     }
 
-    public async Task<List<Track>> GetAllAsync(int? artistId = null, string? genre = null, TrackStatus? status = null)
+    public async Task<List<Track>> GetAllAsync(int? artistId = null, string? genre = null, TrackStatus? status = null, CancellationToken cancellationToken = default)
     {
         var query = _db.Tracks
             .Include(t => t.Artist)
@@ -30,19 +30,19 @@ public class TrackRepository : ITrackRepository
         if (status.HasValue)
             query = query.Where(t => t.Status == status.Value);
 
-        return await query.OrderBy(t => t.Title).ToListAsync();
+        return await query.OrderBy(t => t.Title).ToListAsync(cancellationToken);
     }
 
-    public async Task<Track?> GetByIdAsync(int id) =>
+    public async Task<Track?> GetByIdAsync(int id, CancellationToken cancellationToken = default) =>
         await _db.Tracks
             .Include(t => t.Artist)
             .Include(t => t.Distributions)
                 .ThenInclude(d => d.Dsp)
-            .FirstOrDefaultAsync(t => t.Id == id);
+            .FirstOrDefaultAsync(t => t.Id == id, cancellationToken);
 
-    public async Task UpdateAsync(Track track)
+    public async Task UpdateAsync(Track track, CancellationToken cancellationToken = default)
     {
         _db.Tracks.Update(track);
-        await _db.SaveChangesAsync();
+        await _db.SaveChangesAsync(cancellationToken);
     }
 }
