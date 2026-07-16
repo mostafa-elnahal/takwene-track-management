@@ -1,6 +1,105 @@
-@TrackManagement.Api_HostAddress = http://localhost:5005
+@base = http://localhost:5005/api
 
-GET {{TrackManagement.Api_HostAddress}}/weatherforecast/
-Accept: application/json
+### 1. Login — obtain JWT token (demo stub, any username works)
+# @name login
+POST {{base}}/auth/login
+Content-Type: application/json
 
-###
+{
+  "username": "demo"
+}
+
+### 2. List all artists
+GET {{base}}/artists
+
+### 3. Create an artist (auth required)
+# Use the token from the login response
+POST {{base}}/artists
+Content-Type: application/json
+Authorization: Bearer {{login.response.body.token}}
+
+{
+  "name": "Ella Vance",
+  "email": "ella.vance@example.com",
+  "country": "Canada"
+}
+
+### 4. List tracks (no filter)
+GET {{base}}/tracks
+
+### 5. List tracks (filtered by status)
+GET {{base}}/tracks?status=Submitted
+
+### 6. List tracks (filtered by genre)
+GET {{base}}/tracks?genre=Pop
+
+### 7. Get track detail (ID 3 — Lagoon Dreams, distributed)
+GET {{base}}/tracks/3
+
+### 8. Get track detail (ID 1 — Midnight Echo, draft, no distributions)
+GET {{base}}/tracks/1
+
+### 9. Create a track (auth required)
+POST {{base}}/tracks
+Content-Type: application/json
+Authorization: Bearer {{login.response.body.token}}
+
+{
+  "title": "Northern Star",
+  "artistId": 4,
+  "isrc": "GBRC17607850",
+  "releaseDate": "2026-09-01",
+  "genre": "Rock"
+}
+
+### 10. Update track status to Submitted (auth required)
+PATCH {{base}}/tracks/1/status
+Content-Type: application/json
+Authorization: Bearer {{login.response.body.token}}
+
+{
+  "status": "submitted"
+}
+
+### 11. Distribute track to DSPs (auth required)
+# Distribute track 1 to Spotify (1) and Apple Music (2)
+POST {{base}}/tracks/1/distribute
+Content-Type: application/json
+Authorization: Bearer {{login.response.body.token}}
+
+{
+  "dspIds": [1, 2]
+}
+
+### 12. Distribute to YouTube only (auth required)
+POST {{base}}/tracks/1/distribute
+Content-Type: application/json
+Authorization: Bearer {{login.response.body.token}}
+
+{
+  "dspIds": [3]
+}
+
+### 13. Error case: non-existent track
+GET {{base}}/tracks/999
+
+### 14. Error case: invalid status value
+PATCH {{base}}/tracks/1/status
+Content-Type: application/json
+Authorization: Bearer {{login.response.body.token}}
+
+{
+  "status": "invalid"
+}
+
+### 15. Error case: create track without auth
+POST {{base}}/tracks
+Content-Type: application/json
+
+{
+  "title": "Unauthorized Track",
+  "artistId": 1,
+  "isrc": "USXXX0000001",
+  "releaseDate": "2026-10-01",
+  "genre": "Pop"
+}
